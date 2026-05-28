@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Module 3 Coding Activity - Fetch, Promises, and APIs - STARTER - PLEASE FORK</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:400,400i,700">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/default.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script><link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+<link rel='stylesheet' href='https://assets.codepen.io/1351055/jquery-ui.min.css'><link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <header>
+	<h1>Module 3 JavaScript Practice - Fetch, Promises, and APIs</h1>
+	<p>The output for this activity will be visible on the page.</p>
+	<nav>
+		<h2 class="sr-only">Main Navigation</h2>
+		<ul>
+			<li><a href="#syncAsync">Synchronous and Asynchronous Functions</a></li>
+			<li><a href="#promise">Promises</a></li>
+			<li><a href="#fetch">Fetch</a></li>
+		</ul>
+	</nav>
+</header>
+<main>
+	<h2 class="sr-only">Fetch, Promises, and APIs</h2>
+	<section id="syncAsync">
+		<h3>Synchronous and Asynchronous Functions</h3>
+		<p>A <strong>synchronous function</strong> is a function that completes an operation before returning.</p>
+		<p>An <strong>asynchronous function</strong> is a function that starts an operation and potentially returns before the operation completes. The operation completes in the background, allowing other code to execute in the meantime.</p>
+	</section>
+	<div class="tabs" id="promise">
+		<ul>
+			<li><a href="#promiseObj">Promise Object</a></li>
+			<li><a href="#promiseThen">Promise.then() Method</a></li>
+			<li><a href="#promiseFulRej">Promise Fulfillment Values and Rejection Reasons</a></li>
+			<li><a href="#promiseCatch">Promise.catch() Method</a></li>
+		</ul>
+		<section id="promiseObj">
+		<h3>Promise Object</h3>
+		<p>An asynchronous function cannot return the result of the operation since the function may return before the operation completes. So asynchronous functions often return a <strong>Promise object</strong>: An object representing the eventual completion of the asynchronous operation. A Promise object can be in one of three states: pending, fulfilled, or rejected.</p>
+		<dl>
+			<dt>pending</dt>
+			<dd>means that the asynchronous operation is still running</dd>
+			
+			<dt>fulfilled</dt>
+			<dd>means that the asynchronous operation has completed successfully</dd>
+			
+			<dt>rejected</dt>
+			<dd>means that the asynchronous operation has ended in failure to produce the intended result</dd>
+		</dl>
+		<p>Once reaching the fulfilled or rejected state, the Promise object is <strong>settled</strong>, and the state will not change again.</p>
+		<p>The Promise constructor has a single parameter, an <strong>executor function</strong> that executes in the background. The executor function has two parameters:</p>
+		<dl>
+			<dt>resolve</dt>
+			<dd>function to call when the executor function has completed successfully (state becomes fulfilled)</dd>
+			
+			<dt>reject</dt>
+			<dd>function to call when the executor function has completed unsuccessfully (state becomes rejected)</dd>
+		</dl>
+		<pre>
+			<code>
+<!-- 				 -->// this function returns a promise
+<!-- 				 -->function saveToCloudAsync(userData) {
+<!-- 				 -->   return new Promise(function(resolve, reject) {
+<!-- 				 -->      if (!userData) {
+<!-- 				 -->         reject();
+<!-- 				 -->      }
+          
+<!-- 				 -->      // Simulate saving taking 2 seconds
+<!-- 				 -->      setTimeout(resolve, 2000);
+<!-- 				 -->   });
+<!-- 				 -->}
+			</code>
+		</pre>
+	</section>
+		<section id="promiseThen">
+		<h3>Promise.then() Method</h3>
+		<p>A Promise object's <strong>then()</strong> method can be called to request notifications about the state. Two arguments are passed to the then() method. The first is a function to be called if the Promise is fulfilled, and the second is a function to be called if the Promise is rejected.</p>
+		<p>The then() method can be called when the Promise object is in any state. The fulfilled callback function will eventually be called if either of the following is true:</p>
+		<ul>
+			<li>the Promise is already fulfilled when then() is called, or</li>
+			<li>the Promise is pending when then() is called and is eventually fulfilled.</li>
+		</ul>
+		<p>Similarly, the rejected callback function will eventually be called if either of the following is true:</p>
+		<ul>
+			<li>the Promise is already rejected when then() is called, or</li>
+			<li>the Promise is pending when then() is called and is eventually rejected.</li>
+		</ul>
+		<pre>
+			<code>
+<!-- 				 -->function saveUserData(data) {
+<!-- 				 -->   let promise = saveToCloudAsync(data);
+<!-- 				 -->   promise.then(dataSaved, saveFailed);
+<!-- 				 -->}
+
+<!-- 				 -->function dataSaved() {
+<!-- 				 -->   console.log("Data saved to cloud!");
+<!-- 				 -->}
+
+<!-- 				 -->function saveFailed() {
+<!-- 				 -->   console.error("Failed to save data to cloud");
+<!-- 				 -->}
+			</code>
+		</pre>
+	</section>
+		<section id="promiseFulRej">
+		<h3>Promise Fulfillment Values and Rejection Reasons</h3>
+		<p>A pending Promise is either fulfilled with a value or rejected with a reason. A fulfilled Promise passes the fulfillment value as an argument to the fulfilled callback function. A rejected Promise passes the rejection reason as an argument to the rejected callback function.</p>
+		<p>A rejection reason is commonly an Error object. The type of a fulfillment value varies based on the type of Promise.</p>
+	</section>
+		<section id="promiseCatch">
+		<h3>Promise.catch() Method</h3>
+		<p>The second parameter to the then() method is optional. If omitted, the parameter defaults to a function that throws an exception.</p>
+		<p>A Promise object's <strong>catch()</strong> method takes a single argument that is a function to call if the Promise is rejected or if the fulfilled handler throws an exception. Consider the two statements:</p>
+		<ol>
+			<li class="code">promiseObj.then(okFunc, failFunc);</li>
+			<li class="code">promiseObj.then(okFunc).catch(failFunc);</li>
+		</ol>
+		<p>While having some similarity, the two statements are not equivalent. The first statement will call either okFunc() or failFunc(), but not both. The second statement will call okFunc() if promiseObj is fulfilled, and then also call failFunc() if okFunc() throws an exception. Both will call only failFunc() if promiseObj is rejected.</p>
+		<p>Statements of the form <span class="code">promiseObj.then(okFunc).catch(failFunc);</span> are commonly used when working with Promises.</p>
+	</section>
+	</div>
+	<div class="tabs" id="fetch">
+		<ul>
+			<li><a href="#fetchIntro">Introduction to Fetch</a></li>
+			<li><a href="#fetchJson">Fetching JSON</a></li>
+			<li><a href="#postRequest">Post Request</a></li>
+			<li><a href="#fetchPractice">Fetch Practice</a></li>
+		</ul>
+		<section id="fetchIntro">
+		<h3>Introduction to Fetch</h3>
+		<p>The <strong>Fetch API</strong> defines a <strong>fetch()</strong> method for sending HTTP requests and receiving HTTP responses. The fetch() method is a replacement for using the XMLHttpRequest object directly and is generally easier to use.</p>
+		<p>The fetch() method sends a GET request (by default) to the given URL argument and returns a Promise object. The Promise object resolves to a <strong>Response</strong> object, which contains information about the HTTP response and methods for retrieving the response body. Some properties and methods of Response include:</p>
+		<dl>
+			<dt>response.status</dt>
+			<dd>this property is the HTTP response's status code (200, 301, 404, etc.)</dd>
+			
+			<dt>response.ok</dt>
+			<dd>this property is true if the HTTP response's status code is 2xx, false otherwise</dd>
+			
+			<dt>response.headers</dt>
+			<dd>this property is an object containing the HTTP response headers</dd>
+			
+			<dt>response.text()</dt>
+			<dd>this method returns a Promise that resolves with the textual body of the HTTP response</dd>
+		</dl>
+		<pre>
+			<code>
+<!-- 				 -->// fetch makes a get request to the url
+<!-- 				 -->fetch(url)
+<!-- 				 -->   .then(response => {
+<!-- 				 -->      console.log("status is " + response.status);
+<!-- 				 -->          return response.text();
+<!-- 				 -->   })
+<!-- 				 -->   .then(html => console.log(html))
+<!-- 				 -->   .catch(error => console.log("Request failed", error));
+			</code>
+		</pre>
+		</section>
+		<section id="fetchJson">
+		<h3>Fetching JSON</h3>
+		<p>Developers often use the Fetch API to make requests to web APIs that return JSON responses. The <strong>response.json()</strong> method returns a Promise that resolves to an object created from parsing the response body as JSON.</p>
+		<pre>
+			<code>
+<!-- 				 -->let url = "https://randomuser.me/api/?results=3";
+<!-- 				 -->let response = await fetch(url);
+<!-- 				 -->let users = await response.json();
+<!-- 				 -->for (let user of users.results) {
+<!-- 				 -->   console.log(`name = ${user.name.first} ${user.name.last}`);
+<!-- 				 -->   console.log(`gender = ${user.gender}`);
+<!-- 				 -->   console.log(`email = ${user.email}`);
+<!-- 				 -->}
+			</code>
+		</pre>
+	</section>
+		<section id="postRequest">
+		<h3>POST Request</h3>
+		<p>The fetch() method has an optional second parameter, an object that specifies options to modify the HTTP request. Some common fetch() options:</p>
+		<dl>
+			<dt>method</dt>
+			<dd>this option indicates the HTTP method. Ex: GET, POST, PUT, and DELETE</dd>
+			
+			<dt>headers</dt>
+			<dd>this option specifies various HTTP request headers. Ex: Content-Type and User-Agent</dd>
+			
+			<dt>body</dt>
+			<dd>this option specifies the HTTP request body, which could be form data, a JSON-encoded string, or binary data</dd>
+		</dl>
+	</section>
+		<section id="fetchPractice">
+			<h3>Fetch Practice with the Random User API</h3>
+			<p>In this section we'll practice making calls to the Random User API using Fetch instead of Ajax. Follow the instructions in the JavaScript section of the code to implement this functionality. You do not need a key for this API.</p>
+			<section id="users">
+				<h4 class="sr-only">Random Users Display></h4>
+			</section>
+		</section>
+	</div>
+	<div id="loader" class="hidden">
+		<img src="https://assets.codepen.io/1351055/loading.gif" alt="loading spinner">
+	</div>
+</main>
+<footer>
+	<p>Copyright &copy; 2022 Prof. Barnett GIT418</p>
+</footer>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/highlight.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js'></script><script  src="./script.js"></script>
+
+  </body>
+  
+</html>
